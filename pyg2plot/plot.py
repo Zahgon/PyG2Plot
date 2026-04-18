@@ -33,8 +33,7 @@ class Plot():
     set the G2Plot options, documents [here](https://g2plot.antv.vision/)
     '''
     def set_options(self, options: object):
-        self.options = options
-        return self
+        pass
 
     '''
     get the JavaScript options of G2Plot
@@ -44,7 +43,7 @@ class Plot():
         env: Optional[Environment] = None,
         **kwargs
     ) -> str:
-        return json_dump_to_js(self.options)
+        pass
 
     '''
     render plot into jupyter
@@ -54,13 +53,7 @@ class Plot():
         env: Optional[Environment] = None,
         **kwargs
     ) -> HTML:
-        self.js_options = self.dump_js_options(env=env, **kwargs)
-        # get html string
-        return HTML(Engine(env=env).render(
-            plot=self,
-            template_name="notebook.html",
-            **kwargs
-        ))
+        pass
 
     '''
     render plot into jupyter lab
@@ -70,13 +63,7 @@ class Plot():
         env: Optional[Environment] = None,
         **kwargs
     ) -> HTML:
-        self.js_options = self.dump_js_options(env=env, **kwargs)
-        # get html string
-        return HTML(Engine(env=env).render(
-            plot=self,
-            template_name="jupyter-lab.html",
-            **kwargs
-        ))
+        pass
 
     '''
     render plot to html string
@@ -86,17 +73,7 @@ class Plot():
         env: Optional[Environment] = None,
         **kwargs
     ) -> str:
-        self.js_options = self.dump_js_options(env=env, **kwargs)
-        self.dependencies = [{
-            "name": "G2Plot",
-            "asset": G2PLOT_LIB,
-        }]
-        # get html string
-        return Engine(env=env).render(
-            plot=self,
-            template_name="plot.html",
-            **kwargs
-        )
+        pass
 
     '''
     render the plot into html file
@@ -108,7 +85,4 @@ class Plot():
         **kwargs
     ) -> str:
         # get html string
-        html = self.render_html(env, **kwargs)
-        # write output into file
-        write_utf8_file(path, html)
-        return path
+        pass

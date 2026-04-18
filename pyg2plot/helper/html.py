@@ -6,7 +6,7 @@ class HTML:
         self.data = data
 
     def _repr_html_(self):
-        return self.data
+        pass
 
     def __html__(self):
         return self._repr_html_()

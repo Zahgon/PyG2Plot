@@ -32,6 +32,4 @@ class Engine:
     '''
     def render(self, plot: any, template_name: str, **kwargs):
         # get template content
-        tpl = self.env.get_template(template_name)
-        # render with jinja2
-        return tpl.render(plot=plot, **kwargs)
+        pass

@@ -11,16 +11,11 @@ class JS:
         self.js_code = "%s%s%s" % (SEP, js_code, SEP)
 
     def replace(self, pattern: str, repl: str):
-        self.js_code = re.sub(pattern, repl, self.js_code)
-        return self
+        pass
 
 
 def _json_dump_default(o: object):
-    if isinstance(o, (datetime.date, datetime.datetime)):
-        return o.isoformat()
-    if isinstance(o, JS):
-        return o.replace("\\n|\\t", "").replace(r"\\n", "\n").replace(r"\\t", "\t").js_code
-    return o
+    pass
 
 
 def json_dump_to_js(options: object):
